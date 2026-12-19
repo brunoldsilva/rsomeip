@@ -7,11 +7,7 @@ set no-cd
 MSRV := "1.85"
 
 # Compile all binary targets.
-all:
-    # Compile Rust binary targets.
-    just build rust
-    # Build project documentation.
-    just build docs
+all: rust docs
 
 alias a := all
 

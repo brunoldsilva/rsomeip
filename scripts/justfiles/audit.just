@@ -4,9 +4,7 @@
 set no-cd
 
 # Audit all dependencies.
-all:
-    # Audit Rust dependencies.
-    just audit rust
+all: rust
 
 alias a := all
 

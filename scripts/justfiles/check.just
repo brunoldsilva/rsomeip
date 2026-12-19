@@ -4,13 +4,7 @@
 set no-cd
 
 # Perform static code analysis checks.
-all:
-    # Perform static analysis of Rust code.
-    just check rust
-    # Perform static analysis of Shell scripts.
-    just check shellscript
-    # Perform static analysis of documentation.
-    just check docs
+all: rust shellscript docs
 
 # Perform static analysis of Rust code.
 rust:

@@ -4,9 +4,7 @@
 set no-cd
 
 # Run all benchmarks.
-all:
-    # Run Rust benchmarks.
-    just bench rust
+all: rust
 
 alias a := all
 

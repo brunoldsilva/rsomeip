@@ -4,13 +4,7 @@
 set no-cd
 
 # Format all source code.
-all:
-    # Format Rust code.
-    just format rust
-    # Format shell scripts.
-    just format shellscript
-    # Format just files.
-    just format justfile
+all: rust shellscript justfile
 
 alias a := all
 

@@ -4,9 +4,7 @@
 set no-cd
 
 # Run all test suites.
-all:
-    # Run Rust test suites.
-    just test rust
+all: rust
 
 alias a := all
 
