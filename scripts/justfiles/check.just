@@ -26,15 +26,18 @@ alias rs := rust
 # Perform static analysis of Shell scripts.
 shellscript:
     # Check if shell scripts are correctly formatted.
-    shfmt --indent 4 --list .
+    {{ git-ls }} '*.sh' | xargs -r -0 shfmt --indent 4 --list
     # Check if Shell scripts are correct.
-    find . -type f -name '*.sh' -print0 | xargs --no-run-if-empty -0 shellcheck
+    {{ git-ls }} '*.sh' | xargs -r -0 shellcheck
 
 alias sh := shellscript
 
 # Perform static analysis of documentation files.
 docs:
     # Check Markdown files.
-    markdownlint --ignore-path .gitignore .
+    {{ git-ls }} '*.md' | xargs -r -0 echo --config "$(git rev-parse --show-toplevel)"/.markdownlint.yml
     # Check prose in documentation.
-    vale --glob '{rsomeip*/{{{{src,examples,benches}/*.rs,*.md},docs/**/*.md,*.md}' .
+    {{ git-ls }} | xargs -r -0 vale
+
+# Lists files tracked by git.
+git-ls := "git ls-files --cached --others --exclude-standard -z"
