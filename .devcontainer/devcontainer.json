@@ -1,8 +1,8 @@
 // Dev Container configuration file. Provides a standardized development environment.
 // More info: <https://aka.ms/devcontainer.json>
 {
-	"name": "Rust",
-	"build": {
-	  "dockerfile": "Dockerfile"
-	}
+  "name": "Rust",
+  "build": {
+    "dockerfile": "Dockerfile",
+  },
 }

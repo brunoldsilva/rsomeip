@@ -30,8 +30,9 @@
 !.devcontainer/
 !.devcontainer/devcontainer.json
 !.devcontainer/Dockerfile
-!.devcontainer/install-homebrew.sh
-!.devcontainer/install-rust.sh
+!.devcontainer/install-deps.sh
+!.devcontainer/install-tools.sh
+!.devcontainer/update-path.sh
 
 # Just configuration.
 !justfile
