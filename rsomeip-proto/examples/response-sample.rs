@@ -8,10 +8,14 @@ use rsomeip_bytes::{BytesMut, Serialize as _};
 use rsomeip_proto::{Endpoint, Interface, MessageType};
 use std::net::UdpSocket;
 
+#[expect(
+    dead_code,
+    reason = "some definitions are only used by request-sample.rs"
+)]
 mod common;
 use common::{SAMPLE_METHOD_ID, SAMPLE_SERVICE_ID, stub_address};
 
-// A SOME/IP message.
+/// A SOME/IP message.
 type Message = rsomeip_proto::Message<Vec<u8>>;
 
 fn main() {
@@ -30,6 +34,7 @@ fn main() {
     send_responses(&socket, &endpoint);
 }
 
+/// Waits for incoming requests and sends responses back to the same origin.
 fn send_responses(socket: &UdpSocket, endpoint: &Endpoint) {
     // Continuously process requests from service consumers.
     #[expect(clippy::infinite_loop, reason = "user must manually stop the process")]

@@ -4,6 +4,10 @@
     clippy::mod_module_files,
     reason = "no alternative for sharing definitions between examples"
 )]
+#![expect(
+    clippy::definition_in_module_root,
+    reason = "is idiomatic in example code"
+)]
 
 use rsomeip_proto::{MethodId, ServiceId};
 use std::net::SocketAddr;
@@ -20,7 +24,6 @@ pub fn stub_address() -> SocketAddr {
 }
 
 /// Returns the address of the service consumer.
-#[expect(dead_code, reason = "false positive")]
 pub fn proxy_address() -> SocketAddr {
     ([127, 0, 0, 2], 30509).into()
 }

@@ -11,7 +11,7 @@ rust:
     # Check if Rust code is correctly formatted.
     cargo fmt --check
     # Check if Clippy complains.
-    cargo hack --feature-powerset clippy --no-deps --profile test -- --deny warnings
+    cargo hack --feature-powerset clippy --no-deps --all-targets -- --deny warnings
     # Check if docs are correct.
     RUSTDOCFLAGS="-Dwarnings" cargo hack --feature-powerset doc --no-deps --document-private-items
 
@@ -29,7 +29,7 @@ alias sh := shellscript
 # Perform static analysis of documentation files.
 docs:
     # Check Markdown files.
-    {{ git-ls }} '*.md' | xargs -r -0 echo --config "$(git rev-parse --show-toplevel)"/.markdownlint.yml
+    {{ git-ls }} '*.md' | xargs -r -0 markdownlint --config "$(git rev-parse --show-toplevel)"/.markdownlint.yml
     # Check prose in documentation.
     {{ git-ls }} | xargs -r -0 vale
 

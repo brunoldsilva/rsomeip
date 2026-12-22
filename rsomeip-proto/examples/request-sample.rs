@@ -11,7 +11,7 @@ use std::{net::UdpSocket, thread, time::Duration};
 mod common;
 use common::{SAMPLE_METHOD_ID, SAMPLE_SERVICE_ID, proxy_address, stub_address};
 
-// A SOME/IP message.
+/// A SOME/IP message.
 type Message = rsomeip_proto::Message<Vec<u8>>;
 
 fn main() {
@@ -30,6 +30,7 @@ fn main() {
     send_requests(&socket, &endpoint);
 }
 
+/// Sends requests to the server and waits for responses.
 fn send_requests(socket: &UdpSocket, endpoint: &Endpoint) {
     // Create a request to send to the service provider.
     let mut session_id = SessionId::ENABLED;
