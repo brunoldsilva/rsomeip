@@ -59,7 +59,7 @@ pub trait Connector {
     ///
     /// # Errors
     ///
-    /// Returns an error if the connection cannot be established, either because the address is
+    /// Returns an error if the connection can't be established, either because the address is
     /// invalid, or because there is an issue with the socket itself.
     ///
     /// # Behavior
@@ -88,7 +88,7 @@ pub trait Connector {
     ///
     /// # Errors
     ///
-    /// Returns an error if the listener cannot be created, possibly because there is an issue
+    /// Returns an error if the listener can't be created, possibly because there is an issue
     /// with the socket.
     #[allow(async_fn_in_trait)]
     async fn listen(&mut self, backlog: u32) -> IoResult<Self::Listener>;
@@ -100,7 +100,7 @@ pub trait Sender {
     ///
     /// # Errors
     ///
-    /// Returns an error if the data could not be sent, either because there is a problem with the
+    /// Returns an error if the data couldn't be sent, either because there is a problem with the
     /// connection, or with the data itself.
     ///
     /// # Buffer size
@@ -114,7 +114,7 @@ pub trait Sender {
 
 /// Represents an error when sending data through a [`Sender`].
 ///
-/// Contains the data that could not be sent.
+/// Contains the data that couldn't be sent.
 #[derive(Debug)]
 pub struct SendError<T>(T);
 
@@ -124,7 +124,7 @@ pub trait Receiver {
     ///
     /// # Errors
     ///
-    /// Returns an error if the data could not be received, possibly due of a problem with the
+    /// Returns an error if the data couldn't be received, possibly due of a problem with the
     /// connection.
     #[allow(async_fn_in_trait)]
     async fn recv(&mut self) -> Result<Bytes, RecvError>;

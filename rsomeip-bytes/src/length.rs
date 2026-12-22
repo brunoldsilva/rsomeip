@@ -1,6 +1,6 @@
 //! Length field.
 //!
-//! This module provides the definition of the SOME/IP length that is used to encode the length of
+//! This module provides the definition of the SOME/IP length that's used to encode the length of
 //! dynamically sized payloads.
 
 use crate::{Deserialize, DeserializeError, Serialize, SerializeError};

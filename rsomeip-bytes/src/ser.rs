@@ -211,9 +211,9 @@ impl_serialize_tuple! { A B C D E F G H I J K L }
 
 /// Implements the [`Serialize`] trait for basic types.
 ///
-/// In order to improve performance, the [`serialize`] method doesn't do any checks before writing
-/// to the buffer. Depending on the type of the actual buffer, this might cause a panic if it
-/// doesn't have enough capacity.
+/// To improve performance, the [`serialize`] method doesn't do any checks before writing to the
+/// buffer. Depending on the type of the actual buffer, this might cause a panic if it doesn't have
+/// enough capacity.
 ///
 /// [`serialize`]: [`Serialize::serialize`]
 macro_rules! impl_serialize_basic_type {

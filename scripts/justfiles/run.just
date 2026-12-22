@@ -1,6 +1,6 @@
 # Commands for running executables.
 
-# Enable `no-cd`, otherwise these commands will always run in this folder.
+# Enable `no-cd`, otherwise these commands always run in this folder.
 set no-cd
 
 # List available commands.

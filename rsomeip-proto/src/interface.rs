@@ -325,7 +325,7 @@ pub enum InterfaceType {
 /// This defines how it should process SOME/IP messages.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MethodType {
-    /// A callable function on a service interface that does not return a value.
+    /// A callable function on a service interface that doesn't return a value.
     Procedure,
     /// A callable function on a service interface that returns a value.
     Method,
@@ -403,7 +403,7 @@ mod tests {
             MessageType::Notification,
             MessageType::Unknown(0xff),
         ] {
-            // Requests should not be dropped.
+            // Requests shouldn't be dropped.
             if value == MessageType::Request {
                 assert_eq!(
                     interface.check(
@@ -452,7 +452,7 @@ mod tests {
             MessageType::Notification,
             MessageType::Unknown(0xff),
         ] {
-            // Requests should not be dropped.
+            // Requests shouldn't be dropped.
             if value == MessageType::Request {
                 assert_eq!(
                     interface.check(

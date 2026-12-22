@@ -278,10 +278,10 @@ impl Endpoint {
 #[derive(Debug, PartialEq, Eq, thiserror::Error)]
 pub enum EndpointError<T> {
     /// A deserialization error occurred.
-    #[error("could not deserialize a message: {0}")]
+    #[error("couldn't deserialize a message: {0}")]
     InvalidData(DeserializeError),
     /// A serialization error occurred.
-    #[error("could not serialize the message: {0}")]
+    #[error("couldn't serialize the message: {0}")]
     InvalidInput(SerializeError),
     /// The message is invalid.
     #[error("invalid message: {message} reason={return_code}")]
@@ -356,7 +356,7 @@ mod tests {
                     .expect("should serialize"),
             );
 
-            // Requests should not be dropped.
+            // Requests shouldn't be dropped.
             if value == MessageType::Request {
                 assert_eq!(
                     result,
@@ -425,7 +425,7 @@ mod tests {
                     .expect("should serialize"),
             );
 
-            // Requests should not be dropped.
+            // Requests shouldn't be dropped.
             if value == MessageType::Request {
                 assert_eq!(
                     result,

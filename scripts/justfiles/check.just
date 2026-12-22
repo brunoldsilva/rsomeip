@@ -1,6 +1,6 @@
 # Commands for checking the correctness of source code.
 
-# Enable `no-cd`, otherwise these commands will always run in this folder.
+# Enable `no-cd`, otherwise these commands always run in this folder.
 set no-cd
 
 # Perform static code analysis checks.
@@ -20,7 +20,7 @@ alias rs := rust
 # Perform static analysis of Shell scripts.
 shellscript:
     # Check if shell scripts are correctly formatted.
-    {{ git-ls }} '*.sh' | xargs -r -0 shfmt --indent 4 --list
+    {{ git-ls }} '*.sh' | xargs -r -0 shfmt --indent 4 --diff
     # Check if Shell scripts are correct.
     {{ git-ls }} '*.sh' | xargs -r -0 shellcheck
 

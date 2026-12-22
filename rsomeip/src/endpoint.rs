@@ -37,7 +37,7 @@ pub trait Server {
     ///
     /// # Errors
     ///
-    /// Returns an error if the endpoint cannot create a listener for incoming connections.
+    /// Returns an error if the endpoint can't create a listener for incoming connections.
     #[allow(async_fn_in_trait)]
     async fn serve(&mut self, interface: InterfaceId) -> Result<Self::Stub>;
 
@@ -47,7 +47,7 @@ pub trait Server {
     ///
     /// # Errors
     ///
-    /// Returns an error if the endpoint cannot create a listener for incoming connections.
+    /// Returns an error if the endpoint can't create a listener for incoming connections.
     #[allow(async_fn_in_trait)]
     async fn proxy(&mut self, interface: InterfaceId, address: SocketAddr) -> Result<Self::Proxy>;
 }
@@ -56,12 +56,12 @@ pub trait Server {
 pub trait Stub {
     /// Sends a message to the given address.
     ///
-    /// This attempts to establish a connection to the remote address, if one does not already
+    /// This attempts to establish a connection to the remote address, if one doesn't already
     /// exist, but this may fail depending on the sockets [`ProtocolType`].
     ///
     /// # Errors
     ///
-    /// Returns an error if the connection to the address cannot be established, if the endpoint
+    /// Returns an error if the connection to the address can't be established, if the endpoint
     /// has already been dropped, or if the message is invalid.
     ///
     /// # Protocol type

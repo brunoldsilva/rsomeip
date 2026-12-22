@@ -587,7 +587,7 @@ where
     ///
     /// # Errors
     ///
-    /// Returns a [`SerializeError`] if the message could not be serialized.
+    /// Returns a [`SerializeError`] if the message couldn't be serialized.
     pub fn to_bytes(&self) -> Result<Bytes, SerializeError> {
         let mut buffer = rsomeip_bytes::BytesMut::new();
         self.serialize(&mut buffer)?;
@@ -598,7 +598,7 @@ where
     ///
     /// # Errors
     ///
-    /// Returns a [`DeserializeError`] if the message could not be deserialized.
+    /// Returns a [`DeserializeError`] if the message couldn't be deserialized.
     pub fn from_bytes(buffer: &mut impl Buf) -> Result<Self, DeserializeError> {
         Self::deserialize(buffer)
     }

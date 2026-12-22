@@ -178,7 +178,7 @@ impl Receiver for TcpReceiver {
                     |size| Ok(Bytes::copy_from_slice(&self.buffer[..size])),
                 ),
                 Err(ref error) if error.kind() == std::io::ErrorKind::WouldBlock => {
-                    // False positive. Socket is not readable.
+                    // False positive. Socket isn't readable.
                     continue;
                 }
                 Err(_) => Err(RecvError::Closed),

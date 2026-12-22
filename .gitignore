@@ -21,6 +21,8 @@
 !rsomeip*/examples/**/
 !rsomeip*/benches/
 !rsomeip*/benches/**/
+!rsomeip*/tests/
+!rsomeip*/tests/**/
 !rsomeip*/**/*.rs
 
 # Clippy configuration.
@@ -74,3 +76,6 @@
 
 # cargo-deny configurations.
 !deny.toml
+
+# Private items stay private.
+_*

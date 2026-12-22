@@ -18,7 +18,7 @@ rust-version = "1.85.1"
 [workspace.dependencies]
 # Serialization according to the SOME/IP on-wire format.
 rsomeip-bytes = "0.1.0"
-# Types and trais for working with bytes.
+# Types and traits for working with bytes.
 bytes = { version = "1.10.1", default-features = false }
 # Micro benchmarking harness.
 criterion = "0.8.2"
@@ -92,7 +92,7 @@ single_call_fn = "allow"
 std_instead_of_alloc = "allow"
 # Not targeting no_std environments.
 std_instead_of_core = "allow"
-# False positive. See "rust-clippy#17342".
+# False positive. See rust-clippy#17342.
 inline_modules = "allow"
 
 # Optimize the release profile for runtime performance.

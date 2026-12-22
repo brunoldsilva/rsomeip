@@ -117,7 +117,7 @@ impl_basic_type_u16!(ServiceId);
 ///
 /// A field represents a status or valid value on which getters, setters, and notifiers act upon.
 ///
-/// An event is a uni-directional data transmission that is invoked on changes or cyclically and
+/// An event is a uni-directional data transmission that's invoked on changes or cyclically and
 /// is sent to consumers of a service.
 ///
 /// # Practices
@@ -798,7 +798,7 @@ pub enum ReturnCode {
     WrongProtocolVersion,
     /// Interface version mismatch.
     WrongInterfaceVersion,
-    /// Payload could not be deserialized.
+    /// Payload couldn't be deserialized.
     MalformedMessage,
     /// Wrong [`MessageType`] was received.
     WrongMessageType,

@@ -62,7 +62,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Removed `Serialize` and `Deserialize` trait impls from some standard library types.
 
-    Mainly from `Vec` and `String` which should not use the `*Array` and `*String` helpers.
+    Mainly from `Vec` and `String` which shouldn't use the `*Array` and `*String` helpers.
 
 - `serialize_into!` and `deserialize_from!` macros.
 

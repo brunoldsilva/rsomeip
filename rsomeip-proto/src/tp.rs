@@ -121,8 +121,8 @@ impl TpHeader {
     ///
     /// Returns the following errors:
     ///
-    /// - [`TpError::UnexpectedSegment`] if `self` is not expecting any more segments.
-    /// - [`TpError::WrongOffset`] if the `offset` of `other` does not match the expected offset of
+    /// - [`TpError::UnexpectedSegment`] if `self` isn't expecting any more segments.
+    /// - [`TpError::WrongOffset`] if the `offset` of `other` doesn't match the expected offset of
     ///   `self`.
     ///
     /// # Examples
@@ -248,7 +248,7 @@ where
     ///
     /// # Errors
     ///
-    /// Returns a [`DeserializeError`] if the segment could not be deserialized.
+    /// Returns a [`DeserializeError`] if the segment couldn't be deserialized.
     ///
     /// # Examples
     ///

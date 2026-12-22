@@ -25,7 +25,7 @@ use core::{iter, marker::PhantomData};
 /// // Works on any value that implements `IntoIterator`.
 /// let value = vec![1, 2, 3, 4, 5];
 ///
-/// // Specify the size of the length field in the generic parameters. It will be included when
+/// // Specify the size of the length field in the generic parameters. It's included when
 /// // serializing the value.
 /// let array = DynamicArray::<LengthU32, _>::from(&value);
 ///

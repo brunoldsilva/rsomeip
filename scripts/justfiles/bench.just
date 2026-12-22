@@ -1,6 +1,6 @@
 # Commands for benchmarking source code.
 
-# Enable `no-cd`, otherwise these commands will always run in this folder.
+# Enable `no-cd`, otherwise these commands always run in this folder.
 set no-cd
 
 # Run all benchmarks.
