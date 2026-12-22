@@ -28,8 +28,7 @@ use tokio::sync::mpsc;
 /// # Ownership
 ///
 /// A [`Connection`] counts towards the ownership semantics of the underlying connection. This
-/// means that the connection will only be dropped when the last [`Connection`] handle is also
-/// dropped.
+/// means that the connection is only dropped when the last [`Connection`] handle is also dropped.
 ///
 /// See [`WeakConnection`] for a non-owning version of this [`Connection`].
 #[must_use]
@@ -94,7 +93,7 @@ impl Connection {
 
     /// Takes ownership of the given [`Interface`].
     ///
-    /// This means that the given interface will not be dropped until this connection is also
+    /// This means that the given interface won't be dropped until this connection is also
     /// dropped.
     ///
     /// # Errors
@@ -108,7 +107,7 @@ impl Connection {
         Ok(())
     }
 
-    /// Downgrades this [`Connection`] into to a [`WeakConnection`] which does not count towards
+    /// Downgrades this [`Connection`] into to a [`WeakConnection`] which doesn't count towards
     /// ownership semantics.
     pub fn downgrade(&self) -> WeakConnection {
         WeakConnection {
@@ -119,8 +118,8 @@ impl Connection {
 
 /// Weak handle to an asynchronous [`ConnectionTask`].
 ///
-/// This is a weak version of the normal [`Connection`] which does not count towards ownership
-/// semantics of the underlying connection. As such, it will not prevent the connection from being
+/// This is a weak version of the normal [`Connection`] which doesn't count towards ownership
+/// semantics of the underlying connection. As such, it won't prevent the connection from being
 /// dropped when the last [`Connection`] handle is also dropped.
 ///
 /// Use [`WeakConnection::upgrade`] to upgrade this [`WeakConnection`] into a normal [`Connection`].
@@ -169,15 +168,15 @@ impl Connections {
 
     /// Sends the message to the given address.
     ///
-    /// This will search for connections whose remote address matches the given address and try to
-    /// send the message through it.
+    /// This searches for connections whose remote address matches the given address and try to send
+    /// the message through it.
     ///
     /// Performs some cleanup on the shared [`WeakConnection`] storage if it detects a closed
     /// connection.
     ///
     /// # Errors
     ///
-    /// Returns an error if the connection does not exist or is closed.
+    /// Returns an error if the connection doesn't exist or is closed.
     pub async fn send_to(
         &self,
         address: SocketAddr,
@@ -234,7 +233,7 @@ impl Connections {
 
     /// Gets a [`Connection`] to the given address from the shared storage.
     ///
-    /// Returns an error if the connection does not exist or is closed.
+    /// Returns an error if the connection doesn't exist or is closed.
     pub async fn get(&self, address: SocketAddr) -> Option<Connection> {
         self.shared
             .read_async(&address, |_, connection| connection.upgrade())
@@ -281,7 +280,7 @@ struct ConnectionTask;
 impl ConnectionTask {
     /// Runs the given sender and receiver tasks asynchronously.
     ///
-    /// This method will return once either of the task stops running.
+    /// This method returns once either of the task stops running.
     async fn run<S: socket::Sender, R: socket::Receiver>(
         sender: SenderTask<S>,
         receiver: ReceiverTask<R>,
@@ -322,10 +321,10 @@ where
 
     /// Receives SOME/IP messages from the [`socket::Receiver`].
     ///
-    /// This method will continuously poll and deserialize messages from the socket and forward
+    /// This method continuously polls and deserializes messages from the socket and forwards
     /// these to the corresponding service interface.
     ///
-    /// Messages that are malformed or addressed to unknown services will be dropped.
+    /// Messages that are malformed or addressed to unknown services are dropped.
     ///
     /// This method runs until the receiver is closed.
     async fn recv(&mut self) {
@@ -349,7 +348,7 @@ where
                     eprintln!("lagged behind {count} packets");
                 }
                 Err(RecvError::Closed) => {
-                    // Socket is closed and will not receive any more data.
+                    // Socket is closed and won't receive any more data.
                     eprintln!("receiver is closed");
                     break 'recv;
                 }
@@ -423,7 +422,7 @@ where
 
     /// Adds the [`Interface`] to the local storage.
     ///
-    /// This means that the given interface will only be dropped once this task is also dropped.
+    /// This means that the given interface is only dropped once this task is also dropped.
     async fn store(&self, id: InterfaceId, interface: Interface) {
         self.interfaces.store(id, interface).await;
     }

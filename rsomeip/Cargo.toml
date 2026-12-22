@@ -22,13 +22,7 @@ rsomeip-bytes.workspace = true
 # High-performance concurrent containers.
 scc.workspace = true
 # Event-driven, non-blocking IO asynchronous runtime.
-tokio = { workspace = true, features = [
-    "macros",
-    "net",
-    "rt",
-    "sync",
-    "time",
-]}
+tokio = { workspace = true, features = ["macros", "net", "rt", "sync", "time"] }
 # Additional utilities for working with tokio.
 tokio-util.workspace = true
 
@@ -37,3 +31,11 @@ tokio-util.workspace = true
 rand.workspace = true
 # Testing utilities for tokio.
 tokio-test.workspace = true
+
+[lints]
+# Currently turned off pending a major refactor of the code.
+
+[lib]
+# Turn off benchmarks inside the lib itself.
+# More info: <https://bheisler.github.io/criterion.rs/book/faq.html#cargo-bench-gives-unrecognized-option-errors-for-valid-command-line-options>
+bench = false

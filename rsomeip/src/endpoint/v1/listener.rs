@@ -19,13 +19,12 @@ use tokio::sync::mpsc;
 /// # Ownership
 ///
 /// A [`Listener`] counts towards the ownership semantics of the underlying listener. This
-/// means that the listener will only be dropped when the last [`Listener`] handle is also
-/// dropped.
+/// means that the listener is only dropped when the last [`Listener`] handle is also dropped.
 ///
 /// See [`WeakListener`] for a non-owning version of this [`Listener`].
 ///
-/// Accepted connections will initially be owned by the asynchronous listener, which means that
-/// they will be dropped once the listener is also dropped.
+/// Accepted connections are initially owned by the asynchronous listener, which means that they're
+/// dropped once the listener is also dropped.
 #[must_use]
 #[derive(Debug, Clone)]
 pub struct Listener {
@@ -36,7 +35,7 @@ pub struct Listener {
 impl Listener {
     /// Spawns an asynchronous task to process incoming SOME/IP connections.
     ///
-    /// Accepted connections will be given copies of the shared `connections` and `interfaces`
+    /// Accepted connections are given copies of the shared `connections` and `interfaces`
     /// collections.
     pub fn spawn<L>(listener: L, connections: Connections, interfaces: Interfaces) -> Self
     where
@@ -69,7 +68,7 @@ impl Listener {
 
     /// Takes ownership of the given [`Interface`].
     ///
-    /// This means that the given interface will not be dropped until this listener is also
+    /// This means that the given interface won't be dropped until this listener is also
     /// dropped.
     ///
     /// # Errors
@@ -80,7 +79,7 @@ impl Listener {
         Ok(())
     }
 
-    /// Downgrades this [`Listener`] into to a [`WeakListener`] which does not count towards
+    /// Downgrades this [`Listener`] into to a [`WeakListener`] which doesn't count towards
     /// ownership semantics.
     pub fn downgrade(&self) -> WeakListener {
         WeakListener {
@@ -91,8 +90,8 @@ impl Listener {
 
 /// Weak handle to an asynchronous [`ListenerTask`].
 ///
-/// This is a weak version of the normal [`Listener`] which does not count towards ownership
-/// semantics of the underlying listener. As such, it will not prevent the listener from being
+/// This is a weak version of the normal [`Listener`] which doesn't count towards ownership
+/// semantics of the underlying listener. As such, it won't prevent the listener from being
 /// dropped when the last [`Listener`] is also dropped.
 ///
 /// Use [`WeakListener::upgrade`] to upgrade this [`WeakListener`] into a normal [`Connection`].
@@ -106,8 +105,8 @@ pub struct WeakListener {
 impl WeakListener {
     /// Creates a new [`WeakListener`].
     ///
-    /// This listener is not associated with any [`Listener`] or [`ListenerTask`]. As such,
-    /// [`WeakListener::upgrade`] will always return [`None`].
+    /// This listener isn't associated with any [`Listener`] or [`ListenerTask`]. As such,
+    /// [`WeakListener::upgrade`] always returns [`None`].
     ///
     /// Use [`Listener::downgrade`] if you which to create a valid [`WeakListener`] instead.
     pub fn new() -> Self {
@@ -137,7 +136,7 @@ struct ListenerTask;
 impl ListenerTask {
     /// Runs the given accept and command tasks asynchronously.
     ///
-    /// This method will return once either of the tasks stops running.
+    /// This method returns once either of the tasks stops running.
     async fn run<L>(mut listener: AcceptTask<L>, mut command: CommandTask)
     where
         L: socket::Listener + 'static,
@@ -178,7 +177,7 @@ where
 
     /// Accepts incoming SOME/IP connections for the [`socket::Listener`].
     ///
-    /// This method will continuously accept connections and create corresponding [`Connection`]s.
+    /// This method continuously accepts connections and creates corresponding [`Connection`]s.
     ///
     /// This method runs until the listener is closed.
     async fn accept(&mut self) {

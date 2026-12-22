@@ -4,19 +4,20 @@
 [Aa]ccessors?
 [Aa]pplications?
 [Aa]sync
+[Cc]lippy
+[Cc]onnectionless
 [Dd]atagrams?
 [Ee]ndian(ess)?
 [Ee]nums?
 [GgSs]etters?
 [Mm]iddlewar[Ee]
 [Mm]utex
+[Rr]untime
+[Tt]okio
 AUTOSAR
-connectionless
 const
 impls?
 licensed as above
 rsomeip
-runtime
-Tokio
 Transmission Control Protocol
 User Datagram Protocol

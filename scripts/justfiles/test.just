@@ -1,12 +1,10 @@
 # Commands for testing the source code.
 
-# Enable `no-cd`, otherwise these commands will always run in this folder.
+# Enable `no-cd`, otherwise these commands always run in this folder.
 set no-cd
 
 # Run all test suites.
-all:
-    # Run Rust test suites.
-    just test rust
+all: rust
 
 alias a := all
 

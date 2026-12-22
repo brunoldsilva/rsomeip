@@ -37,6 +37,11 @@ std = ["bytes/std", "thiserror/std"]
 # Inherited from workspace.
 workspace = true
 
+[lib]
+# Turn off benchmarks inside the lib itself.
+# More info: <https://bheisler.github.io/criterion.rs/book/faq.html#cargo-bench-gives-unrecognized-option-errors-for-valid-command-line-options>
+bench = false
+
 [[bench]]
 name = "serialize"
 harness = false

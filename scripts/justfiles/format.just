@@ -1,16 +1,10 @@
 # Commands for enforcing a consistent style.
 
-# Enable `no-cd`, otherwise these commands will always run in this folder.
+# Enable `no-cd`, otherwise these commands always run in this folder.
 set no-cd
 
 # Format all source code.
-all:
-    # Format Rust code.
-    just format rust
-    # Format shell scripts.
-    just format shellscript
-    # Format just files.
-    just format justfile
+all: rust shellscript justfile
 
 alias a := all
 

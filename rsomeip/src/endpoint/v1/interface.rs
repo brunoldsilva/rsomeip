@@ -24,8 +24,8 @@ use tokio::sync::mpsc;
 /// # Ownership
 ///
 /// An [`Interface`] counts towards the ownership semantics of the connected [`Stub`] or [`Proxy`].
-/// This means that these service interfaces will only be dropped when the last [`Interface`] is
-/// also dropped.
+/// This means that these service interfaces are only dropped when the last [`Interface`] is also
+/// dropped.
 ///
 /// See [`WeakInterface`] for a non-owning version of this [`Interface`].
 ///
@@ -41,7 +41,7 @@ pub struct Interface {
 impl Interface {
     /// Creates a new [`Interface`].
     ///
-    /// Incoming messages will be forwarded through the given channel.
+    /// Incoming messages are be forwarded through the given channel.
     pub fn new(messages: mpsc::Sender<(someip::Message<Bytes>, SocketAddr)>) -> Self {
         Self { messages }
     }
@@ -64,7 +64,7 @@ impl Interface {
         Ok(())
     }
 
-    /// Downgrades this [`Interface`] into a [`WeakInterface`] which does not count towards
+    /// Downgrades this [`Interface`] into a [`WeakInterface`] which doesn't count towards
     /// ownership semantics.
     pub fn downgrade(&self) -> WeakInterface {
         WeakInterface {
@@ -75,8 +75,8 @@ impl Interface {
 
 /// Weak handle to a [`Stub`] or [`Proxy`].
 ///
-/// This is a weak version of the normal [`Interface`] which does not count towards ownership
-/// semantics of the connected service interfaces. As such, it will not prevent the service
+/// This is a weak version of the normal [`Interface`] which doesn't count towards ownership
+/// semantics of the connected service interfaces. As such, it won't prevent the service
 /// interface from being dropped when the last [`Interface`] handle is also dropped.
 ///
 /// Use [`WeakInterface::upgrade`] to upgrade this [`WeakInterface`] into a normal [`Interface`].
@@ -128,15 +128,15 @@ impl Interfaces {
 
     /// Sends the message to the matching interface.
     ///
-    /// This will search for an interface whose Ids matches the ones in the SOME/IP message, and
-    /// try to send the message to it.
+    /// This searches for an interface whose Ids matches the ones in the SOME/IP message, and tries
+    /// to send the message to it.
     ///
     /// Performs some cleanup on the shared [`WeakInterface`] storage if it detects a closed
     /// interface.
     ///
     /// # Errors
     ///
-    /// Returns an error if the interface does not exist or has already been closed.
+    /// Returns an error if the interface doesn't exist or has already been closed.
     pub async fn send(&self, value: (someip::Message<Bytes>, SocketAddr)) -> Result<()> {
         use scc::hash_map::Entry;
         let id = InterfaceId::from(&value.0);
@@ -161,7 +161,7 @@ impl Interfaces {
 
     /// Sends multiple messages to their respective interfaces.
     ///
-    /// Messages addressed to unknown or closed interfaces will be dropped.
+    /// Messages addressed to unknown or closed interfaces are dropped.
     pub async fn send_all<I>(&self, values: I)
     where
         I: IntoIterator<Item = (someip::Message<Bytes>, SocketAddr)>,

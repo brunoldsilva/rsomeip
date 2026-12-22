@@ -96,12 +96,12 @@ pub struct UdpSocket {
 impl UdpSocket {
     /// Binds a [`UdpSocket`] to the given address.
     ///
-    /// If it's a multicast address, the socket will also join the multicast group.
+    /// If it's a multicast address, the socket also joins the multicast group.
     ///
     /// # Errors
     ///
     /// Returns an error if the address is already in use. In the case of multicast addresses, this
-    /// also returns an error if the multicast group cannot be joined.
+    /// also returns an error if the multicast group can't be joined.
     pub async fn bind(address: SocketAddr) -> IoResult<Self> {
         let socket = Arc::new(net::UdpSocket::bind(address).await?);
         if address.ip().is_multicast() {
@@ -239,7 +239,7 @@ impl ReceiverTask {
 
     /// Spawn a new [`ReceiverTask`] and runs it asynchronously.
     ///
-    /// The task will run until the socket is closed.
+    /// The task runs until the socket is closed.
     fn spawn(
         socket: Arc<net::UdpSocket>,
         receivers: SharedMap<SocketAddr, broadcast::Sender<Bytes>>,
@@ -281,7 +281,7 @@ impl ReceiverTask {
 
     /// Creates a new connection if the listener is active.
     ///
-    /// New connections will include the given packet.
+    /// New connections include the given packet.
     fn process_new_connection(&self, packet: Bytes, address: SocketAddr) {
         #[allow(clippy::expect_used)]
         let mut listener = self.listener.lock().expect("mutex should not be poisoned");
@@ -354,7 +354,7 @@ mod tests {
             .await
             .expect("should bind to address");
 
-        // Create a Udp receiver.
+        // Create a UDP receiver.
         let peer_address = ipv4!();
         let peer = net::UdpSocket::bind(peer_address)
             .await
@@ -393,7 +393,7 @@ mod tests {
             .await
             .expect("should bind to address");
 
-        // Create a multicast Udp receiver.
+        // Create a multicast UDP receiver.
         let peer_address = ipv4!([224, 0, 0, 1]);
         let peer = net::UdpSocket::bind(peer_address)
             .await
@@ -434,7 +434,7 @@ mod tests {
             .await
             .expect("should bind to the address");
 
-        // Create a Udp sender.
+        // Create a UDP sender.
         let peer_address = ipv4!([127, 0, 0, 2]);
         let peer = net::UdpSocket::bind(peer_address)
             .await
@@ -465,7 +465,7 @@ mod tests {
             .await
             .expect("should bind to the address");
 
-        // Create a Udp sender.
+        // Create a UDP sender.
         let peer_address = ipv4!([127, 0, 0, 2]);
         let peer = net::UdpSocket::bind(peer_address)
             .await
@@ -499,7 +499,7 @@ mod tests {
         // Create a listener.
         let mut listener = socket.listen(1).await.expect("should create a listener");
 
-        // Create a Udp sender.
+        // Create a UDP sender.
         let peer_address = ipv4!([127, 0, 0, 2]);
         let peer = net::UdpSocket::bind(peer_address)
             .await

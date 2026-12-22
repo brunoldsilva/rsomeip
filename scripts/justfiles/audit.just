@@ -1,12 +1,10 @@
 # Commands for auditing dependencies.
 
-# Enable `no-cd`, otherwise these commands will always run in this folder.
+# Enable `no-cd`, otherwise these commands always run in this folder.
 set no-cd
 
 # Audit all dependencies.
-all:
-    # Audit Rust dependencies.
-    just audit rust
+all: rust
 
 alias a := all
 
@@ -14,7 +12,7 @@ alias a := all
 rust:
     # Check for unused dependencies.
     cargo shear
-    # Check for advisories, incompatible licenses and banned depencencies.
+    # Check for advisories, incompatible licenses and banned dependencies.
     cargo deny check
 
 alias rs := rust

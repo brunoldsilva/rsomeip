@@ -1,17 +1,13 @@
 # Commands for building binary targets.
 
-# Enable `no-cd`, otherwise these commands will always run in this folder.
+# Enable `no-cd`, otherwise these commands always run in this folder.
 set no-cd
 
 # Minimum Supported Rust Version (MSRV).
 MSRV := "1.85"
 
 # Compile all binary targets.
-all:
-    # Compile Rust binary targets.
-    just build rust
-    # Build project documentation.
-    just build docs
+all: rust docs
 
 alias a := all
 

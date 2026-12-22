@@ -21,6 +21,8 @@
 !rsomeip*/examples/**/
 !rsomeip*/benches/
 !rsomeip*/benches/**/
+!rsomeip*/tests/
+!rsomeip*/tests/**/
 !rsomeip*/**/*.rs
 
 # Clippy configuration.
@@ -30,8 +32,9 @@
 !.devcontainer/
 !.devcontainer/devcontainer.json
 !.devcontainer/Dockerfile
-!.devcontainer/install-homebrew.sh
-!.devcontainer/install-rust.sh
+!.devcontainer/install-deps.sh
+!.devcontainer/install-tools.sh
+!.devcontainer/update-path.sh
 
 # Just configuration.
 !justfile
@@ -73,3 +76,6 @@
 
 # cargo-deny configurations.
 !deny.toml
+
+# Private items stay private.
+_*

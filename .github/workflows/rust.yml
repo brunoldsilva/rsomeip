@@ -44,7 +44,7 @@ jobs:
             - name: Check formatting
               run: cargo fmt --check
             - name: Clippy (feature powerset)
-              run: cargo hack --feature-powerset clippy --no-deps --profile test -- --deny warnings
+              run: cargo hack --feature-powerset clippy --no-deps --all-targets -- --deny warnings
             - name: Check docs
               env:
                   RUSTDOCFLAGS: "-Dwarnings"

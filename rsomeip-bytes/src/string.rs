@@ -83,7 +83,7 @@ pub trait Encoding: Sealed {
     ///
     /// Returns a [`DeserializeError`] if the deserialization fails.
     ///
-    /// Specifically, deserialization fails if the string is not null-terminated or if there is a
+    /// Specifically, deserialization fails if the string isn't null-terminated or if there is a
     /// null character before the end of the string.
     ///
     /// # Examples

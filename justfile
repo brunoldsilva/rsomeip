@@ -31,6 +31,7 @@ mod test "scripts/justfiles/test.just"
 
 # Run the entire verification suite.
 verify:
+    just audit
     just check
     just build
     just test

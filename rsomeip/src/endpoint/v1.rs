@@ -130,7 +130,7 @@ impl Endpoint {
     ///
     /// # Errors
     ///
-    /// Returns an error if the connection cannot be established, or if the endpoint is closed.
+    /// Returns an error if the connection can't be established, or if the endpoint is closed.
     async fn connect(&self, address: SocketAddr) -> Result<Connection> {
         let (tx, rx) = oneshot::channel();
         self.commands
@@ -141,7 +141,7 @@ impl Endpoint {
         Ok(connection)
     }
 
-    /// Downgrades this [`Endpoint`] into to a [`WeakEndpoint`] which does not count towards
+    /// Downgrades this [`Endpoint`] into to a [`WeakEndpoint`] which doesn't count towards
     /// ownership semantics.
     pub fn downgrade(&self) -> WeakEndpoint {
         WeakEndpoint {
@@ -183,8 +183,8 @@ impl endpoint::Server for Endpoint {
 
 /// Weak handle to an asynchronous SOME/IP endpoint.
 ///
-/// This is a weak version of the normal [`Endpoint`] which does not count towards ownership
-/// semantics of the endpoint. As such, it will not prevent the endpoint from being dropped when
+/// This is a weak version of the normal [`Endpoint`] which doesn't count towards ownership
+/// semantics of the endpoint. As such, it won't prevent the endpoint from being dropped when
 /// the last [`Endpoint`] handle is also dropped.
 ///
 /// Use [`WeakEndpoint::upgrade`] to upgrade this [`WeakEndpoint`] into a normal [`Endpoint`].
@@ -233,7 +233,7 @@ impl Stub {
     ///
     /// # Errors
     ///
-    /// Returns an error if the connection cannot be established or if the endpoint has already
+    /// Returns an error if the connection can't be established or if the endpoint has already
     /// been dropped.
     async fn connect(&self, address: SocketAddr) -> Result<()> {
         if let Some(endpoint) = self.endpoint.upgrade() {
@@ -390,9 +390,9 @@ where
     ///
     /// # Errors
     ///
-    /// Returns an error if the connection cannot be established.
+    /// Returns an error if the connection can't be established.
     ///
-    /// # Protocol Type
+    /// # Protocol type
     ///
     /// Depending on the [`ProtocolType`] of the underlying communication protocol, a [`Stub`]
     /// may or may not be able to establish connections to remote endpoints.
@@ -416,12 +416,11 @@ where
 
     /// Creates a [`Stub`] to the given service interface.
     ///
-    /// This will create a [`Listener`] to accept incoming connections, if one does not already
-    /// exist.
+    /// This creates a [`Listener`] to accept incoming connections, if one doesn't already exist.
     ///
     /// # Errors
     ///
-    /// Returns an error if the interface already exists or if the listener cannot be created.
+    /// Returns an error if the interface already exists or if the listener can't be created.
     async fn stub(&mut self, id: InterfaceId) -> Result<Stub> {
         // Check if the interface already exists.
         if self.interfaces.check(id).await {
@@ -448,7 +447,7 @@ where
     ///
     /// # Errors
     ///
-    /// Returns an error if the listener cannot be created.
+    /// Returns an error if the listener can't be created.
     async fn listener_or_listen(&mut self) -> Result<Listener> {
         let listener = match self.listener.upgrade() {
             Some(listener) => listener,
@@ -462,7 +461,7 @@ where
     ///
     /// # Errors
     ///
-    /// Returns an error if the listener cannot be created.
+    /// Returns an error if the listener can't be created.
     async fn listen(&mut self) -> Result<Listener> {
         let listener = self.connector.listen(8).await?;
         Ok(Listener::spawn(
@@ -474,11 +473,11 @@ where
 
     /// Creates a [`Proxy`] to the given service interface.
     ///
-    /// This will establish a [`Connection`] to the remote endpoint, if one does not already exist.
+    /// This establishes a [`Connection`] to the remote endpoint, if one doesn't already exist.
     ///
     /// # Errors
     ///
-    /// Returns an error if the interface already exists or if the connection cannot be established.
+    /// Returns an error if the interface already exists or if the connection can't be established.
     async fn proxy(&mut self, id: InterfaceId, address: SocketAddr) -> Result<Proxy> {
         // Check if the interface already exists.
         if self.interfaces.check(id).await {
@@ -504,7 +503,7 @@ where
     ///
     /// # Errors
     ///
-    /// Returns an error if the connection cannot be established.
+    /// Returns an error if the connection can't be established.
     async fn connection_or_connect(&mut self, address: SocketAddr) -> Result<Connection> {
         if let Some(connection) = self.connections.get(address).await {
             return Ok(connection);
